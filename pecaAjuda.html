@@ -1,295 +1,254 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
-
+<html lang="pt-br">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Formulário</title>
-    <style>
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Peça Ajuda</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-        body {
+    body {
+      background-color: rgb(153, 215, 245);
+      font-family: Arial, sans-serif;
+    }
 
-            background-color: rgb(153, 215, 245);
+    /* ===== TÍTULO ===== */
+    .titulo {
+      color: rgb(28, 28, 171);
+      font-size: 30px;
+      font-style: normal;
+      display: flex;
+      align-items: center;
+    }
 
-        }
+    .titulo img {
+      width: 150px;
+      height: 150px;
+    }
 
-        .card {
-            background-color: #2e86c1;
-            border-radius: 16px;
-            padding: 30px 36px;
-            width: 100%;
-            height: 500px;
-            max-width: 450px;
-            box-shadow: 0 6px 24px rgba(0, 0, 0, 0.2);
-            margin-top: 40px;
+    .titulo h1 {
+      font-family: 'Times New Roman', Times, serif;
+      font-weight: 100;
+      margin-top: 10px;
+    }
 
-        }
+    /* ===== BARRA DE NAVEGAÇÃO ===== */
+    .barra {
+      background-color: rgb(14, 61, 161);
+      border-radius: 13px;
+      padding: 10px;
+      display: flex;
+      gap: 8px;
+      justify-content: space-between;
+    }
 
-        h2 {
-            text-align: center;
-            color: #ffffff;
-            font-size: 1.5rem;
-            font-weight: bold;
-            margin-bottom: 24px;
-            line-height: 1.4;
-        }
+    .barra a {
+      color: aliceblue;
+      font-size: large;
+      text-decoration: none;
+      transition: 0.4s;
+    }
 
-        .campo {
-            display: flex;
-            align-items: center;
-            margin-bottom: 14px;
-            gap: 10px;
-        }
+    .barra a:hover {
+      color: rgb(82, 174, 255);
+    }
 
-        .campo label {
-            color: #ffffff;
-            font-size: 0.95rem;
-            min-width: 75px;
-            text-align: left;
-        }
+    /* ===== ÁREA DO CARD ===== */
+    .conteudo {
+      display: flex;
+      justify-content: center;
+      padding: 30px 20px;
+    }
 
-        .campo input[type="text"],
-        .campo select,
-        .campo textarea {
-            flex: 1;
-            padding: 8px 12px;
-            border: none;
-            border-radius: 10px;
-            font-size: 0.95rem;
-            background-color: rgb(14, 61, 161);
-            color: #ffffff;
-            outline: none;
-            font-family: Arial, sans-serif;
-        }
+    .card {
+      background-color: #2e86c1;
+      border-radius: 16px;
+      padding: 30px 36px;
+      width: 100%;
+      max-width: 460px;
+      box-shadow: 0 6px 24px rgba(0,0,0,0.2);
+    }
 
-        .campo input[type="text"]::placeholder {
-            color: #a0c8e8;
-        }
+    .card h2 {
+      text-align: center;
+      color: #ffffff;
+      font-size: 1.5rem;
+      font-weight: bold;
+      margin-bottom: 16px;
+      line-height: 1.4;
+    }
 
-        .campo input[type="text"]:focus,
-        .campo select:focus,
-        .campo textarea:focus {
-            box-shadow: 0 0 0 2px #ffffff;
-        }
+    .apoio {
+      text-align: center;
+      color: #ffffff;
+      font-size: 0.95rem;
+      line-height: 1.7;
+      margin-bottom: 22px;
+    }
 
-        .campo select option {
-            background-color: rgb(14, 61, 161);
-            color: #ffffff;
-        }
+    .contato {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background-color: #1a5f9e;
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin-bottom: 12px;
+      text-decoration: none;
+      transition: background-color 0.2s;
+    }
 
-        .campo textarea {
-            resize: vertical;
-            height: 90px;
-        }
+    .contato:hover {
+      background-color: #154f85;
+    }
 
-        .btn-enviar {
-            display: flex;
-            justify-content: center;
-            margin-top: 60px;
-        }
+    .contato .info {
+      color: #d6eaf8;
+      font-size: 0.85rem;
+      line-height: 1.4;
+    }
 
-        .btn-enviar button {
-            padding: 10px 40px;
-            background-color: rgb(14, 61, 161);
-            color: #ffffff;
-            font-size: 1rem;
-            font-family: Arial, sans-serif;
-            border: none;
-            border-radius: 8px;
-            cursor: pointer;
-            transition: 0.2s;
-        }
+    .contato .info strong {
+      display: block;
+      color: #ffffff;
+      font-size: 0.95rem;
+    }
 
-        .btn-enviar button:hover {
-            background-color: rgb(6, 22, 57);
-        }
+    .contato .numero {
+      color: #ffffff;
+      font-size: 1.4rem;
+      font-weight: bold;
+      white-space: nowrap;
+    }
 
-        .resumo {
-            margin-top: 20px;
-            background-color: rgb(14, 61, 161);
-            border-radius: 8px;
-            padding: 16px;
-            display: none;
-        }
+    .delegacia {
+      background-color: #1a5f9e;
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+      color: #d6eaf8;
+      font-size: 0.85rem;
+      line-height: 1.6;
+    }
 
-        .resumo h2 {
-            color: #ffffff;
-            font-size: 0.95rem;
-            margin-bottom: 8px;
-        }
+    .delegacia strong {
+      display: block;
+      color: #ffffff;
+      font-size: 0.95rem;
+      margin-bottom: 4px;
+    }
 
-        .resumo p {
-            color: #d6eaf8;
-            font-size: 0.9rem;
-            line-height: 1.7;
-        }
+    .rodape-card {
+      text-align: center;
+      color: #ffffff;
+      font-size: 0.9rem;
+      line-height: 1.6;
+      margin-top: 20px;
+    }
 
-        .titulo {
-            color: rgb(28, 28, 171);
-            font-size: 30px;
-            font-style: normal;
-            display: flex;
-            align-items: center;
+    /* ===== BOTÃO SAIR ===== */
+    .btn-sair {
+      position: fixed;
+      top: 85%;
+      right: 48%;
+      padding: 20px 30px;
+      background-color: #c0392b;
+      color: #ffffff;
+      font-size: 1rem;
+      font-weight: bold;
+      font-family: Arial, sans-serif;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+      transition: background-color 0.2s;
+      z-index: 1000;
+    }
 
-        }
-
-        .barra {
-
-            background-color: rgb(14, 61, 161);
-            border-radius: 13px;
-            padding: 10px;
-            display: flex;
-            gap: 8px;
-            justify-content: space-between;
-
-
-        }
-
-        a {
-            color: aliceblue;
-            font-size: large;
-            text-decoration: none;
-            transition: 0.4s;
-        }
-
-        a:hover {
-            color: rgb(82, 174, 255);
-            font-size: large;
-            text-decoration: none;
-        }
-
-        p {
-            color: aliceblue;
-            font-size: larger;
-        }
-
-        .titulo img {
-            width: 150px;
-            height: 150px;
-        }
-
-        .titulo h1 {
-            font-family: 'Times New Roman', Times, serif;
-            font-weight: 100;
-        }
-
-        h1 {
-            margin-top: 10px;
-        }
-
-        .rodape {
-            background-color: #074a7a98;
-            color: rgb(107, 203, 247);
-            padding: 20px 0;
-            position: fixed;
-            bottom: 0;
-            width: 100%;
-        }
-
-        .cartao {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-
-        }
-    </style>
+    .btn-sair:hover {
+      background-color: #962d22;
+    }
+  </style>
 </head>
-
 <body>
-    <div class="container">
 
-        <div class="titulo">
-            <img src="assets/sitemulher.png">
-            <h1>Portal de Apoio <br> á Mulher</h1>
+  <!-- BOTÃO SAIR (vai para o Google) -->
+  <button class="btn-sair" type="button" onclick="sair()">Sair</button>
+
+  <!-- TÍTULO -->
+  <div class="titulo">
+    <img src="assets/sitemulher.png" alt="Logo Portal de Apoio à Mulher">
+    <h1>Portal de Apoio <br> à Mulher</h1>
+  </div>
+
+  <!-- BARRA DE NAVEGAÇÃO -->
+  <div class="barra">
+    <a href="index.html">Página Inicial</a>
+    <a href="Localizacao.html">Localizações</a>
+    <a href="pecaAjuda.html">Peça Ajuda</a>
+  </div>
+
+  <!-- CARD COM OS NÚMEROS -->
+  <div class="conteudo">
+    <div class="card">
+      <h2>Você não está sozinha 💙</h2>
+
+      <p class="apoio">
+        Sabemos que dar o primeiro passo pode ser difícil, mas você merece
+        viver em segurança e com respeito. Existem pessoas prontas para
+        te escutar e te ajudar, sem julgamentos.
+      </p>
+
+      <a class="contato" href="tel:190">
+        <div class="info">
+          <strong>Polícia Militar</strong>
+          Em caso de emergência ou perigo imediato
         </div>
-    
-        <div class="barra">
-            <a href="index.html">Página Inicial</a>
-            <a href="Localizacao.html">Localizações</a>
-            <a href="pecaAjuda.html">Peça Ajuda</a>
+        <div class="numero">190</div>
+      </a>
+
+      <a class="contato" href="tel:180">
+        <div class="info">
+          <strong>Central de Atendimento à Mulher</strong>
+          Gratuito, 24h, sigiloso
         </div>
-    
-        <div class="cartao">
-    
-            <div class="card">
-                <h2>Preencha seus Dados</h2>
-    
-                <div class="campo">
-                    <label for="nome">Nome:</label>
-                    <input type="text" id="nome" placeholder="Digite o nome" />
-                </div>
-    
-                <div class="campo">
-                    <label for="contato">Contato:</label>
-                    <input type="text" id="contato" placeholder="Digite o contato" />
-                </div>
-    
-                <div class="campo">
-                    <label for="cidade">Cidade:</label>
-                    <select id="cidade">
-                        <option value="">Selecione</option>
-                        <option value="Marabá">Marabá</option>
-                        <option value="Belém">Belém</option>
-                        <option value="Santarém">Santarém</option>
-                        <option value="Ananindeua">Ananindeua</option>
-                        <option value="Outro">Outro</option>
-                    </select>
-                </div>
-    
-                <div class="campo">
-                    <label for="situacao">Situação:</label>
-                    <textarea id="situacao"></textarea>
-                </div>
-    
-                <div class="btn-enviar">
-                    <button type="button" onclick="enviar()">Enviar</button>
-                </div>
-    
-                <div class="resumo" id="resumo">
-                    <h2>Resumo:</h2>
-                    <p id="texto-resumo"></p>
-                </div>
-            </div>
-            
+        <div class="numero">180</div>
+      </a>
+
+      <a class="contato" href="tel:197">
+        <div class="info">
+          <strong>Polícia Civil</strong>
+          Denúncias e orientações
         </div>
-        <footer class="rodape">
-            <p>&copy; 2026 Meu Site. Todos os direitos reservados.</p>
-            <ul>
-                <li><a href="#">Política de Privacidade</a></li>
-                <li><a href="#">Termos de Uso</a></li>
-                <li><a href="#">Contato</a></li>
-            </ul>
-        </footer>
+        <div class="numero">197</div>
+      </a>
+
+      <div class="delegacia">
+        <strong>Delegacia da Mulher (DEAM)</strong>
+        Atendimento especializado e acolhedor. Procure a delegacia mais
+        próxima de você. Se tiver dúvida de onde fica, ligue 180 ou 190
+        que te orientam.
+      </div>
+
+      <p class="rodape-card">
+        Se estiver em perigo agora, ligue 190.<br>
+        Você é importante, e a culpa nunca é sua. 💙
+      </p>
     </div>
+  </div>
 
-    <script>
-        function enviar() {
-            const nome = document.getElementById('nome').value.trim();
-            const contato = document.getElementById('contato').value.trim();
-            const cidade = document.getElementById('cidade').value;
-            const situacao = document.getElementById('situacao').value.trim();
-
-            if (!nome || !contato || !cidade) {
-                alert('Por favor, preencha Nome, Contato e Cidade.');
-                return;
-            }
-
-            document.getElementById('texto-resumo').innerHTML =
-                `Nome: ${nome}<br>` +
-                `Contato: ${contato}<br>` +
-                `Cidade: ${cidade}<br>` +
-                `Situação: ${situacao}`;
-
-            document.getElementById('resumo').style.display = 'block';
-        }
-    </script>
-
+  <script>
+    function sair() {
+      // replace() troca a página atual no histórico,
+      // então o botão "voltar" do navegador não volta para cá
+      window.location.replace('https://www.google.com');
+    }
+  </script>
 
 </body>
-
 </html>
