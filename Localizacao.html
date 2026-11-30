@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Localização</title>
+    <title>Localizações | Portal de Apoio à Mulher</title>
 
     <style>
         * {
@@ -13,82 +13,17 @@
             padding: 0;
         }
 
+        body {
+            background-color: rgb(153, 215, 245);
+            font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+        }
+
+        /* ===== TÍTULO ===== */
         .titulo {
             color: rgb(28, 28, 171);
             font-size: 30px;
-            font-style: normal;
             display: flex;
             align-items: center;
-
-        }
-
-        body {
-            background-color: rgb(153, 215, 245);
-        }
-
-        .barra {
-
-            background-color: rgb(14, 61, 161);
-            border-radius: 13px;
-            padding: 10px;
-            display: flex;
-            gap: 8px;
-            justify-content: space-between;
-
-
-        }
-
-
-        a {
-            color: aliceblue;
-            font-size: large;
-            text-decoration: none;
-            transition: 0.4s;
-        }
-
-        a:hover {
-            color: rgb(82, 174, 255);
-            font-size: large;
-            text-decoration: none;
-        }
-
-
-        .cartoes {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-
-        }
-
-        .cartao {
-            background-color: rgb(29, 150, 206);
-            padding: 20px;
-            width: 30%;
-            height: 500px;
-            border-radius: 10px;
-            margin: 20px;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-        }
-
-        .titulocartao {
-            display: flex;
-            color: rgb(107, 203, 247);
-            border-radius: 10px;
-            background-color: rgb(14, 61, 161);
-            text-align: center;
-            height: 50px;
-            font-family: 'Times New Roman', Times, serif;
-            width: 70%;
-            justify-content: center;
-            align-items: center;
-        }
-
-        p {
-            color: aliceblue;
-            font-size: larger;
         }
 
         .titulo img {
@@ -99,42 +34,142 @@
         .titulo h1 {
             font-family: 'Times New Roman', Times, serif;
             font-weight: 100;
+            margin-top: 10px;
+        }
+
+        /* ===== BARRA DE NAVEGAÇÃO ===== */
+        .barra {
+            background-color: rgb(14, 61, 161);
+            border-radius: 13px;
+            padding: 10px;
+            display: flex;
+            gap: 8px;
+            justify-content: space-between;
+        }
+
+        a {
+            color: aliceblue;
+            font-size: large;
+            text-decoration: none;
+            transition: 0.4s;
+        }
+
+        a:hover {
+            color: rgb(82, 174, 255);
+        }
+
+        /* ===== CARTÕES (todos do mesmo tamanho) ===== */
+        .cartoes {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            grid-auto-rows: 1fr;
+            align-items: stretch;
+            gap: 20px;
+            padding: 20px;
+        }
+
+        .cartao {
+            background-color: rgb(20, 118, 172);
+            padding: 20px;
+            border-radius: 10px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            height: 100%;
+        }
+
+        .titulocartao {
+            display: flex;
+            color: rgb(107, 203, 247);
+            border-radius: 10px;
+            background-color: rgb(14, 61, 161);
             text-align: center;
+            min-height: 50px;
+            font-family: 'Times New Roman', Times, serif;
+            width: 90%;
+            justify-content: center;
+            align-items: center;
+            padding: 8px 12px;
         }
 
         h2 {
             font-size: large;
         }
 
-        h1 {
-            margin-top: 10px;
+        .conteudocartao {
+            width: 100%;
+            padding-top: 4px;
+            color: #ffffff;
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+
+        .conteudocartao p {
+            color: #ffffff;
+            margin-bottom: 10px;
         }
 
         iframe {
             border-radius: 15px;
-            border-color: blue;
-            width: 450px;
-            height: 400px;
-            margin-top: 15px;
+            border: 2px solid rgb(14, 61, 161);
+            width: 100%;
+            height: 300px;
+            margin: 15px 0;
         }
 
+        .servico {
+            background-color: rgb(14, 61, 161);
+            border-radius: 8px;
+            padding: 12px 14px;
+            margin-bottom: 10px;
+            font-size: 0.95rem;
+        }
+
+        .servico strong {
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .aviso {
+            font-size: 0.85rem;
+            font-style: italic;
+            color: #d6eaf8;
+        }
+
+        /* ===== RODAPÉ ===== */
         .rodape {
-            background-color: #074a7a98;
+            background-color: #074a7a;
             color: rgb(107, 203, 247);
-            padding: 20px 0;
-            position: fixed;
-            bottom: 0;
-            width: 100%;
+            padding: 20px;
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        .rodape p {
+            color: rgb(107, 203, 247);
+            margin-bottom: 10px;
+        }
+
+        .rodape ul {
+            list-style: none;
+            display: flex;
+            gap: 24px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .rodape a {
+            font-size: 1rem;
+            text-decoration: underline;
         }
     </style>
-
 </head>
 
 <body>
 
     <div class="titulo">
-        <img src="assets/sitemulher.png">
-        <h1>Portal de Apoio <br> á Mulher</h1>
+        <img src="assets/sitemulher.png" alt="Logo Portal de Apoio à Mulher">
+        <h1>Portal de Apoio <br> à Mulher</h1>
     </div>
 
     <div class="barra">
@@ -145,47 +180,97 @@
 
     <div class="cartoes">
 
+        <!-- DELEGACIA DA MULHER -->
         <div class="cartao">
             <div class="titulocartao">
-                <h2>Delegacia da Mulher</h2>
+                <h2>Delegacia da Mulher (DEAM)</h2>
             </div>
 
-            <iframe
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3020.6529529845197!2d-49.1249136!3d-5.3610761999999985!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x92c3a740685d64d7%3A0xacca3e5230ea9762!2sUnidade%20Integrada%20Parapaz%20-%20Marab%C3%A1%20(Delegacia%20de%20atendimento%20%C3%A0%20mulher%2FDelegacia%20de%20atendimento%20%C3%A0%20crian%C3%A7a%20e%20ao%20adolescente)!5e1!3m2!1spt-BR!2sbr!4v1779550605941!5m2!1spt-BR!2sbr"
-                loading="lazy"></iframe>
+            <div class="conteudocartao">
+                <iframe
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3020.6529529845197!2d-49.1249136!3d-5.3610761999999985!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x92c3a740685d64d7%3A0xacca3e5230ea9762!2sUnidade%20Integrada%20Parapaz%20-%20Marab%C3%A1%20(Delegacia%20de%20atendimento%20%C3%A0%20mulher%2FDelegacia%20de%20atendimento%20%C3%A0%20crian%C3%A7a%20e%20ao%20adolescente)!5e1!3m2!1spt-BR!2sbr!4v1779550605941!5m2!1spt-BR!2sbr"
+                    title="Mapa da Delegacia da Mulher de Marabá" loading="lazy"></iframe>
 
+                <div class="servico">
+                    <strong>Endereço</strong>
+                    Av. Espírito Santo, 98 – Amapá, Marabá (PA)
+                </div>
+                <div class="servico">
+                    <strong>Horário</strong>
+                    24 horas, todos os dias
+                </div>
+                <div class="servico">
+                    <strong>Telefone</strong>
+                    Ligue 190 ou 197 para falar com a Polícia
+                </div>
+                <p>Aqui você registra a ocorrência e pede a medida protetiva.</p>
+            </div>
         </div>
 
+        <!-- DELEGACIA NORMAL -->
         <div class="cartao">
             <div class="titulocartao">
-                <h2>Delegacia Normal</h2>
-
+                <h2>Delegacia de Polícia Civil</h2>
             </div>
-            <iframe
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3020.605777288387!2d-49.12979188255615!3d-5.370603199999997!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x92c3a72304645d99%3A0xba4b26a9214da26b!2sDelegacia%20de%20Policia%20Civil!5e1!3m2!1spt-BR!2sbr!4v1779550796707!5m2!1spt-BR!2sbr"
-                loading="lazy"></iframe>
+
+            <div class="conteudocartao">
+                <iframe
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3020.605777288387!2d-49.12979188255615!3d-5.370603199999997!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x92c3a72304645d99%3A0xba4b26a9214da26b!2sDelegacia%20de%20Policia%20Civil!5e1!3m2!1spt-BR!2sbr!4v1779550796707!5m2!1spt-BR!2sbr"
+                    title="Mapa da Delegacia de Polícia Civil de Marabá" loading="lazy"></iframe>
+
+                <div class="servico">
+                    <strong>Endereço</strong>
+                    Travessa Lauro Sodré, 401, Marabá (PA)
+                </div>
+                <div class="servico">
+                    <strong>Horário</strong>
+                    Das 8h às 18h
+                </div>
+                <div class="servico">
+                    <strong>Telefone</strong>
+                    (94) 3321-1007
+                </div>
+                <p>Fora desse horário, procure a 21ª Seccional Urbana (24h), na Folha 30, Nova Marabá,
+                    telefone (94) 3322-1559.</p>
+            </div>
         </div>
 
+        <!-- CRAM -->
         <div class="cartao">
             <div class="titulocartao">
                 <h2>CRAM</h2>
-
-
             </div>
-            <iframe
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3020.6039003199558!2d-49.13011039999997!3d-5.370981900000001!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x92c3a7000889cd1f%3A0xf769878f46ac1e3b!2sCRAM%20-%20CENTRO%20DE%20REFER%C3%8ANCIA%20DE%20ATENDIMENTO%20A%20MULHER!5e1!3m2!1spt-BR!2sbr!4v1779550886449!5m2!1spt-BR!2sbr"
-                loading="lazy"></iframe>
 
+            <div class="conteudocartao">
+                <iframe
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3020.6039003199558!2d-49.13011039999997!3d-5.370981900000001!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x92c3a7000889cd1f%3A0xf769878f46ac1e3b!2sCRAM%20-%20CENTRO%20DE%20REFER%C3%8ANCIA%20DE%20ATENDIMENTO%20A%20MULHER!5e1!3m2!1spt-BR!2sbr!4v1779550886449!5m2!1spt-BR!2sbr"
+                    title="Mapa do CRAM de Marabá" loading="lazy"></iframe>
+
+                <div class="servico">
+                    <strong>Endereço</strong>
+                    Rua Sol Ponte, Cidade Nova, Marabá (PA)
+                </div>
+                <div class="servico">
+                    <strong>Horário</strong>
+                    Segunda a sexta, das 8h às 14h
+                </div>
+                <div class="servico">
+                    <strong>Telefone</strong>
+                    Ligue 180 para obter o contato atualizado
+                </div>
+                <p>Atendimento psicológico, social e orientação jurídica, sem custo.</p>
+                <p class="aviso">Endereços e horários podem mudar. Se puder, confirme antes de ir.</p>
+            </div>
         </div>
 
     </div>
 
     <footer class="rodape">
-        <p>&copy; 2026 Meu Site. Todos os direitos reservados.</p>
+        <p>&copy; 2026 Portal de Apoio à Mulher. Todos os direitos reservados.</p>
         <ul>
-            <li><a href="#">Política de Privacidade</a></li>
-            <li><a href="#">Termos de Uso</a></li>
-            <li><a href="#">Contato</a></li>
+            <li><a href="index.html">Página Inicial</a></li>
+            <li><a href="Localizacao.html">Localizações</a></li>
+            <li><a href="pecaAjuda.html">Peça Ajuda</a></li>
         </ul>
     </footer>
 
