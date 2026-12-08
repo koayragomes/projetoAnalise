@@ -1,10 +1,9 @@
 <!DOCTYPE html>
 <html lang="pt-br">
-
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Peça Ajuda</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Peça Ajuda | Portal de Apoio à Mulher</title>
   <style>
     * {
       box-sizing: border-box;
@@ -21,7 +20,6 @@
     .titulo {
       color: rgb(28, 28, 171);
       font-size: 30px;
-      font-style: normal;
       display: flex;
       align-items: center;
     }
@@ -58,7 +56,7 @@
       color: rgb(82, 174, 255);
     }
 
-    /* ===== ÁREA DO CARD ===== */
+    /* ===== CARD ===== */
     .conteudo {
       display: flex;
       justify-content: center;
@@ -71,7 +69,7 @@
       padding: 30px 36px;
       width: 100%;
       max-width: 460px;
-      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.2);
+      box-shadow: 0 6px 24px rgba(0,0,0,0.2);
     }
 
     .card h2 {
@@ -127,6 +125,11 @@
       white-space: nowrap;
     }
 
+    /* números completos (mais longos) ficam um pouco menores */
+    .contato .numero.longo {
+      font-size: 1.05rem;
+    }
+
     .delegacia {
       background-color: #1a5f9e;
       border-radius: 10px;
@@ -144,11 +147,48 @@
       margin-bottom: 4px;
     }
 
+    .delegacia a {
+      display: inline-block;
+      margin-top: 6px;
+      color: #ffffff;
+      font-size: 1.05rem;
+      font-weight: bold;
+      text-decoration: underline;
+    }
+
+    .rodape-card {
+      text-align: center;
+      color: #ffffff;
+      font-size: 0.9rem;
+      line-height: 1.6;
+      margin-top: 20px;
+    }
+
+    /* ===== BOTÃO SAIR (dentro do card, parado embaixo) ===== */
+    .btn-sair {
+      display: block;
+      margin: 24px auto 0 auto;
+      padding: 10px 26px;
+      background-color: #c0392b;
+      color: #ffffff;
+      font-size: 1rem;
+      font-weight: bold;
+      font-family: Arial, sans-serif;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+      transition: background-color 0.2s;
+    }
+
+    .btn-sair:hover {
+      background-color: #962d22;
+    }
+
+    /* ===== RODAPÉ ===== */
     .rodape {
       background-color: #074a7a;
-      color: rgb(107, 203, 247);
       padding: 20px;
-      margin-top: 20px;
       text-align: center;
     }
 
@@ -170,36 +210,9 @@
       text-decoration: underline;
       color: #ffffff;
     }
-
-    /* ===== BOTÃO SAIR ===== */
-    .btn-sair {
-      position: fixed;
-      top: 80%;
-      right: 48%;
-      padding: 10px 26px;
-      background-color: #c0392b;
-      color: #ffffff;
-      font-size: 1rem;
-      font-weight: bold;
-      font-family: Arial, sans-serif;
-      border: none;
-      border-radius: 8px;
-      cursor: pointer;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
-      transition: background-color 0.2s;
-      z-index: 1000;
-    }
-
-    .btn-sair:hover {
-      background-color: #962d22;
-    }
   </style>
 </head>
-
 <body>
-
-  <!-- BOTÃO SAIR (vai para o Google) -->
-  <button class="btn-sair" type="button" onclick="sair()">Sair</button>
 
   <!-- TÍTULO -->
   <div class="titulo">
@@ -214,7 +227,7 @@
     <a href="pecaAjuda.html">Peça Ajuda</a>
   </div>
 
-  <!-- CARD COM OS NÚMEROS -->
+  <!-- CARD -->
   <div class="conteudo">
     <div class="card">
       <h2>Você não está sozinha 💙</h2>
@@ -225,7 +238,7 @@
         te escutar e te ajudar, sem julgamentos.
       </p>
 
-      <a class="contato" href="tel:190">
+      <a class="contato" href="tel:+190">
         <div class="info">
           <strong>Polícia Militar</strong>
           Em caso de emergência ou perigo imediato
@@ -233,20 +246,20 @@
         <div class="numero">190</div>
       </a>
 
-      <a class="contato" href="tel:180">
+      <a class="contato" href="tel:+5594993074659">
         <div class="info">
           <strong>Central de Atendimento à Mulher</strong>
           Gratuito, 24h, sigiloso
         </div>
-        <div class="numero">180</div>
+        <div class="numero">(94) 9307-4659</div>
       </a>
 
-      <a class="contato" href="tel:197">
+      <a class="contato" href="tel:+559433221559">
         <div class="info">
           <strong>Polícia Civil</strong>
           Denúncias e orientações
         </div>
-        <div class="numero">197</div>
+        <div class="numero longo">(94) 3322-1559</div>
       </a>
 
       <div class="delegacia">
@@ -254,25 +267,21 @@
         Atendimento especializado e acolhedor. Procure a delegacia mais
         próxima de você. Se tiver dúvida de onde fica, ligue 180 ou 190
         que te orientam.
+        <br>
+        <a href="tel:+5591985627597">(91) 98562-7597</a>
       </div>
 
       <p class="rodape-card">
         Se estiver em perigo agora, ligue 190.<br>
         Você é importante, e a culpa nunca é sua. 💙
       </p>
+
+      <!-- ÚNICO BOTÃO SAIR: fica no final do card -->
+      <button class="btn-sair" type="button" onclick="sair()">Sair</button>
     </div>
   </div>
 
-  <script>
-    function sair() {
-      // replace() troca a página atual no histórico,
-      // então o botão "voltar" do navegador não volta para cá
-      window.location.replace('https://www.google.com');
-    }
-  </script>
-
-  </div>
-
+  <!-- RODAPÉ -->
   <footer class="rodape">
     <p>&copy; 2026 Portal de Apoio à Mulher. Todos os direitos reservados.</p>
     <ul>
@@ -281,13 +290,14 @@
       <li><a href="pecaAjuda.html">Peça Ajuda</a></li>
     </ul>
   </footer>
-  </div>
 
+  <script>
+    function sair() {
+      // replace() troca a página no histórico, então o botão "voltar"
+      // do navegador não volta para cá
+      window.location.replace('https://www.google.com');
+    }
+  </script>
 
 </body>
-
-</html>
-
-</body>
-
 </html>
